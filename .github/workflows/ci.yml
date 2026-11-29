@@ -53,6 +53,10 @@ jobs:
                   )
               if not desc_m or len(desc_m.group(1).strip()) < 10:
                   errors.append(f"{skill_md}: missing or too-short 'description' in frontmatter")
+              elif len(desc_m.group(1).strip()) > 1024:
+                  errors.append(f"{skill_md}: 'description' exceeds 1024 chars ({len(desc_m.group(1).strip())})")
+              if re.search(r"(?:/Users/|/home/|[A-Za-z]:\\\\Users\\\\)", text):
+                  errors.append(f"{skill_md}: contains machine-local filesystem path")
 
           if errors:
               for err in errors:
