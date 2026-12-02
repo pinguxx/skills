@@ -11,7 +11,11 @@ Use this skill when designing, redesigning, or refining web pages, landing pages
 Before generating UI for a project, read `DESIGN.md` if it exists. If it does not exist, create a short one (under 60 lines) with:
 - **Aesthetic brief (5 to 8 lines):** visual tone, density (editorial, balanced, or dense ops), typography pairing, color palette (surface, primary, ink, accent), and radius/elevation style.
 - **Reference anchors:** specific products, screenshots, or existing pages in the repo to match.
-- **Intent:** what the user is trying to accomplish on the screen and what single action matters most.
+- **Intent & Product Opinion (4 questions to answer before prompting):**
+  1. *Why would someone open this view?*
+  2. *How are they actually using it?*
+  3. *What do they need to know next (inline preview vs. full navigation)?*
+  4. *What are we intentionally leaving out?*
 - **Guardrails:**
   - `ALWAYS`: use design tokens/CSS custom properties, one primary CTA per view, real domain copy, `tabular-nums` on numbers, light and dark mode contrast `>= 4.5:1`.
   - `NEVER`: default purple/indigo hero gradients, gratuitous glassmorphism, eyebrow pill above every heading, one colored word inside every headline, nested cards inside cards, placeholder "Lorem ipsum" or "Acme" slop.
@@ -50,3 +54,9 @@ Features are easy to clone; how the product feels is the edge:
 - **Nail the first 5 seconds:** Define a warm welcome moment and one low-friction starter action that defuses domain intimidation and gives a quick first win.
 - **Celebrate small wins:** Give milestone states (daily goal reached, queue cleared, first item completed) a warm, unmistakable success state—never a flat `"Done."`.
 - **No dark patterns:** Never use guilt-tripping streak-loss copy, fake countdown urgency, or harsh wrong-answer buzzers. Keep momentum encouraging and calm.
+
+## 7. Structural Anti-Vibe-Coding Rules
+- **Earn every element (no cargo-cult chrome):** Never imitate fields or menu items from screenshots of other apps unless they answer a real question in *this* product (e.g. omit account-switcher emails in single-account apps, omit duplicate Help links when Help is already visible).
+- **Apply Tesler's Law:** Absorb complexity inside the UI control (calendar + typed date input, searchable combobox) instead of pushing mental math or multi-dropdown work onto the user.
+- **Interactive setup over tour modals:** Never ship multi-slide "Welcome" tour modals that explain the app instead of configuring it; use a 1–2 step intent-tailored setup that stays editable later.
+- **Break the sidebar-only trap:** Cross-link domain nouns directly between detail views and offer inline hover/long-press preview cards with only the 2–3 facts needed in that context so users don't burn 4 clicks and lose their place.
