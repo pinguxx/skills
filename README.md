@@ -69,6 +69,7 @@ When running directly from a clone of this repository, use `skills/google-rust-s
 | `web-perf` | Measure-first web and backend performance profiling covering Core Web Vitals, `EXPLAIN ANALYZE`, connection pools, caches, and keep-or-revert budgets. |
 | `mobile-craft` | Mobile-native CSS and touch standards (`touch-action`, sticky hover guards, iOS zoom prevention, `100dvh`, safe areas). |
 | `motion-craft` | CSS transition and animation standards (explicit properties, tight durations, origin-aware overlays, reduced motion). |
+| `elementum` | Build zero-dependency, signal-driven, accessible Web Components and AI-operable UIs with `@wcomp/elementum` (`v0.12.0` batch `act`, `data-agent-confirm` HITL, `createAgentSession` Undo, behaviors, and DSD SSR). |
 
 ### Rust and systems
 
