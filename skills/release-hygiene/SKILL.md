@@ -30,4 +30,5 @@ Before tagging or pushing a release, run all available project gates and confirm
 3. Native dependency audit against the committed lockfile (`npm audit`, `cargo audit`, `pip-audit`); isolate dependency upgrades per package against changelogs and review lockfile diffs.
 4. Production build and bundle/size budget check.
 5. Browser E2E and accessibility checks (if present).
-6. Clean `git status` and verified `CHANGELOG.md` entry for the new version.
+6. For public web apps handling user accounts, marketing emails, recurring billing, or user uploads, run `legal-compliance` (and its scanner) before launch.
+7. Clean `git status` and verified `CHANGELOG.md` entry for the new version.

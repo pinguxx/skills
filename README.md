@@ -30,6 +30,7 @@ Reference any installed skill by name in your prompt or with a slash command whe
 - `use google-rust-style to audit src/`
 - `use rust-axum-ws to design the WebSocket broadcast loop`
 - `use formal-verification on the token consumption path`
+- `use legal-compliance to audit launch privacy and statutory risks`
 - `/retro` or `use retro on this session`
 
 The `google-rust-style` skill includes a standalone Python scanner for common Google Rust Style Guide violations. Run it against any Rust crate or file:
@@ -53,6 +54,7 @@ When running directly from a clone of this repository, use `skills/google-rust-s
 | `simplify` | Structural code simplification (nesting, control flow, naming, speculative abstractions) without changing behavior. |
 | `formal-verification` | Generates a project-local formal verification skill and bounded/state-space verifier for high-consequence invariants. |
 | `security-audit` | Threat-focused review for XSS/DOM sinks, URL sanitization, prototype pollution, injection, path traversal, SSRF, LLM output, supply chain, and secrets. |
+| `legal-compliance` | Public web/SaaS compliance audit (COPPA age gates, self-hosted fonts, CIPA session replay consent, CAN-SPAM footers, CA ARL renewals, DMCA safe harbor, Privacy/Terms, OSS licenses) with a Python scanner. |
 | `code-unslop` | Pre-commit diff cleanup pass that removes redundant comments, section banners, filler docstrings, and dead wrappers. |
 | `unslop` | 30-rule editing pass to strip AI writing tells from READMEs, docs, release notes, and blog posts. |
 | `release-hygiene` | Pre-release checklist covering stale version sweeps, git doc-drift checks, dependency audits, dead file pruning, and verification gates. |
@@ -97,10 +99,11 @@ Use the skills in order from first spec to release when building a new project f
    When building web UI, apply `mobile-craft` for touch targets, `100dvh`, safe areas, and sticky-hover guards, and `motion-craft` for explicit transitions and reduced-motion rules.
 5. **Verify critical invariants (`formal-verification`)**
    If the project has stateful logic, concurrency, reactive graphs, parsers, or security boundaries where unit tests miss edge cases, run `formal-verification` to generate a fast, project-local verifier.
-6. **Audit code, accessibility, security, performance, and UI (`javascript-review`, `a11y-audit`, `security-audit`, `web-perf`, `ui-stress-test`)**
+6. **Audit code, accessibility, security, performance, and UI (`javascript-review`, `a11y-audit`, `security-audit`, `legal-compliance`, `web-perf`, `ui-stress-test`)**
    - Run `javascript-review` on the diff for modern JS/TS, async races, leaks, Shadow DOM traps, and anti-shortcut checks.
    - Run `a11y-audit` to verify WCAG 2.2 AA contrast, keyboard navigation, focus traps, and ARIA contracts.
    - Run `security-audit` to check DOM sinks, URL validation, prototype pollution, injection, SSRF, supply chain, and secrets.
+   - Run `legal-compliance` (and `scan_legal_hygiene.py`) before public launch to catch remote fonts, unconsented session replay, missing email unsubscribe/postal footers, checkout renewal disclosures, upload DMCA gaps, and age gates.
    - Run `web-perf` when optimizing Core Web Vitals, bundle budgets, SQL query plans, or caches.
    - Run `ui-stress-test` across `320px` to `1440px`, light and dark modes, UI states, extreme content, and rapid interactions.
 7. **Simplify and clean the diff and docs (`simplify`, `code-unslop`, `unslop`)**
