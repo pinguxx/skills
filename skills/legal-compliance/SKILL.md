@@ -1,6 +1,6 @@
 ---
 name: legal-compliance
-description: Audit web apps, SaaS products, and public launches for common statutory and privacy compliance risks: COPPA/GDPR age gating, self-hosted fonts vs. third-party IP leaks, CIPA session replay and tracker consent, CAN-SPAM email headers and footers, California ARL subscription renewal disclosures, DMCA safe harbor for user uploads, Privacy/Terms/account deletion, and OSS license hygiene.
+description: "Audit web apps, SaaS products, and public launches for common statutory and privacy compliance risks covering COPPA/GDPR age gating, self-hosted fonts vs. third-party IP leaks, CIPA session replay and tracker consent, CAN-SPAM email headers and footers, California ARL subscription renewal disclosures, DMCA safe harbor for user uploads, Privacy/Terms/account deletion, and OSS license hygiene."
 ---
 
 # Legal & Launch Compliance Hygiene
