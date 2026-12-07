@@ -70,7 +70,22 @@ graphify install               # or platform-specific: graphify antigravity inst
 graphify hook install
 ```
 
-4. Ensure `graphify-out/` is listed in `.gitignore`, `.aiignore`, `.antigravityignore`, `.cursorignore`, and `.claudeignore` so the generated JSON/HTML graph does not bloat git diffs or raw file scans.
+4. Share the portable graph JSON while ignoring other generated output:
+   - In `.gitignore`, ignore generated Graphify output but explicitly keep `graph.json` trackable. Replace a blanket `graphify-out/` rule (and any parent-directory ignore that prevents exceptions) with:
+
+```gitignore
+graphify-out/*
+!graphify-out/graph.json
+```
+
+   - Add this line to `.gitattributes` so GitHub marks the shared graph as generated and omits its large JSON diff:
+
+```gitattributes
+graphify-out/graph.json linguist-generated=true -diff
+```
+
+   - Keep `graphify-out/` in `.aiignore`, `.antigravityignore`, `.cursorignore`, and `.claudeignore` to avoid loading generated data as raw context; agents can query it with Graphify instead.
+   - Do not add `merge=graphify` unless a Graphify merge driver is installed and configured for everyone who needs to merge the file. The attribute alone does not provide a merge driver.
 
 ### 5. Write Cross-Agent Token Rules (`AGENTS.md` & Agent Rules)
 
