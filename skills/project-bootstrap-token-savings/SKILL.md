@@ -1,0 +1,99 @@
+---
+name: project-bootstrap-token-savings
+description: Bootstrap new or existing repositories across any AI coding agent (Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Windsurf, OpenCode, Cline) with universal token-saving ignore files (.aiignore, .antigravityignore, .cursorignore, .claudeignore), RTK (Rust Token Killer) detection/setup, Graphify AST graph indexing (graphifyy), and compact cross-agent rules (AGENTS.md + agent-specific rules). Use whenever starting a new project, initializing a repo, opening a cloud workspace without local tooling, or asking to set up token-saving guardrails, ignore files, RTK, or Graphify.
+---
+
+# Project Bootstrap Token Savings
+
+Bootstrap any project workspace—local or cloud—with cross-agent token-saving guardrails, ignore files, terminal output compression (RTK), and AST structural mapping (Graphify) from the start.
+
+## When to Use
+
+- Starting a new project or initializing a repository
+- Opening an ephemeral or cloud project workspace where local global tools (`rtk`, `graphify`) may not be pre-installed
+- Setting up universal ignore files (`.aiignore`, `.antigravityignore`, `.cursorignore`, `.claudeignore`)
+- Configuring `AGENTS.md` and agent-specific rules to enforce low-token workflows across every AI coding tool
+
+## Steps
+
+### 1. Inspect the Workspace Environment
+
+Check the project root, active agent directories, and available CLI tools in a single shell command before modifying files:
+
+```bash
+ls -la && which rtk graphify uv pipx pip cargo brew npm python3 2>/dev/null || true
+```
+
+Identify:
+- Project stack (Rust, Node/TypeScript, Python, Godot, or mixed)
+- Existing ignore files or agent folders (`.antigravity/`, `.claude/`, `.cursor/`, `.codex/`, `.gemini/`)
+- Whether `rtk` and `graphify` are already on `PATH`
+
+### 2. Create Universal Token-Saving Ignore Files
+
+Create `.aiignore` in the project root (if missing) using `assets/ignore-template.txt`, tailored to the detected stack. Copy identical rules to `.antigravityignore`, `.cursorignore`, and `.claudeignore` so every coding agent respects the same context boundaries.
+
+Always exclude:
+- Dependency directories (`node_modules/`, `.venv/`, `venv/`, `vendor/`)
+- Build artifacts and caches (`target/`, `dist/`, `build/`, `.next/`, `.nuxt/`, `.svelte-kit/`, `.cache/`, `__pycache__/`, `.godot/`)
+- Lockfiles and minified bundles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `Cargo.lock`, `uv.lock`, `*.min.js`, `*.min.css`, `*.map`)
+- Graph/index outputs and binary assets (`graphify-out/`, `.codegraph/`, `*.wasm`, `*.bin`, `*.sqlite`, `*.db`)
+
+### 3. Detect or Bootstrap RTK (Rust Token Killer)
+
+1. Check if `rtk` is already installed (`command -v rtk`).
+2. If missing on Linux/macOS workspaces:
+   - Try fast binary/package install first (`brew install rtk` or `cargo install --git https://github.com/rtk-ai/rtk` if `cargo` is present and network access is allowed).
+   - If installation is blocked or unavailable in a sandboxed environment, skip installation cleanly and rely on the fallback rules in `AGENTS.md` (use targeted `rg`, `--quiet` flags, and `tail -n 60` on noisy builds).
+3. If `rtk` is available, initialize hooks for the detected agents (or global hook):
+
+```bash
+# Run the matching agent hook(s) present in the workspace:
+rtk init --agent antigravity   # if .antigravity/ or Antigravity is used
+rtk init --agent claude        # if .claude/ or Claude Code is used
+rtk init --agent cursor        # if .cursor/ or Cursor is used
+rtk init --global --agent      # universal shell hook for Gemini CLI, Codex, Windsurf, Aider, OpenCode
+```
+
+### 4. Detect or Bootstrap Graphify (AST Code Map)
+
+Note: The official PyPI package name is `graphifyy` (with two `y`s), which installs the `graphify` CLI.
+
+1. Check if `graphify` is already installed (`command -v graphify`).
+2. If missing and `uv`, `pipx`, or `pip` is available:
+   - Install `graphifyy` (`uv tool install graphifyy`, `pipx install graphifyy`, or `pip install graphifyy`).
+3. If `graphify` is available, build the local code-only AST map via CLI (never via LLM chat prompts, which wastes tokens) and register the agent integration and git hook:
+
+```bash
+graphify extract . --code-only
+graphify install               # or platform-specific: graphify antigravity install / graphify cursor install / graphify install --platform codex
+graphify hook install
+```
+
+4. Ensure `graphify-out/` is listed in `.gitignore`, `.aiignore`, `.antigravityignore`, `.cursorignore`, and `.claudeignore` so the generated JSON/HTML graph does not bloat git diffs or raw file scans.
+
+### 5. Write Cross-Agent Token Rules (`AGENTS.md` & Agent Rules)
+
+Create or merge into `AGENTS.md` at the repository root using `assets/rules-template.md` (the cross-agent standard read by Codex, OpenCode, Cursor, Claude Code, Gemini CLI, and Antigravity). If `.antigravity/` exists, also copy or symlink the concise rules into `.antigravity/rules.md`. Keep total rules under 400 tokens so they do not inflate per-turn prompt overhead:
+
+- Prefer `rtk` prefixed commands (`rtk git`, `rtk cargo`, `rtk npm`, `rtk pytest`) when `rtk` is installed.
+- Query Graphify (`graphify-out/graph.json` or Graphify MCP) for symbol definitions and call graphs before reading full files.
+- Never read lockfiles, `target/`, `node_modules/`, or build outputs directly.
+- Scope file reads to targeted line ranges or symbol searches (`rg`) instead of dumping whole large files.
+
+### 6. Verify Setup
+
+Run a quick verification check and report a concise status summary:
+
+```bash
+ls -la .aiignore .antigravityignore .cursorignore .claudeignore AGENTS.md 2>/dev/null
+command -v rtk && rtk --version || echo "rtk: not installed (fallback rules active)"
+command -v graphify && ls -lh graphify-out/graph.json 2>/dev/null || echo "graphify: not installed (ripgrep rules active)"
+```
+
+## Gotchas
+
+- **PyPI package spelling:** Graphify is published on PyPI as `graphifyy` (two `y`s), though the CLI command itself is `graphify`.
+- **Never run `/graphify` as an LLM prompt inside chat:** Always generate the graph locally with `graphify extract . --code-only` so zero AI tokens are spent indexing the repository.
+- **Cloud sandbox constraints:** Cloud workspaces may lack Rust or Python toolchains or outbound package access. Always check `which` first, fall back gracefully if an install fails, and still generate the ignore files and `AGENTS.md` so token savings take effect immediately.
+- **Keep rules short:** `AGENTS.md` is injected into context on every turn. Keep it under 400 tokens.

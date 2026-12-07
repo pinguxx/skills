@@ -1,0 +1,55 @@
+# Universal AI Agent Ignore Rules
+# Prevents context bloat across Antigravity, Claude Code, Cursor, Codex, Gemini CLI, and Windsurf.
+
+# Dependencies
+node_modules/
+.pnpm-store/
+venv/
+.venv/
+__pycache__/
+vendor/
+
+# Build Outputs & Caches
+target/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.output/
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.godot/
+
+# Lockfiles & Generated Noise
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+Cargo.lock
+uv.lock
+poetry.lock
+*.min.js
+*.min.css
+*.map
+*.tsbuildinfo
+
+# Agent Index & Binary Assets
+graphify-out/
+.codegraph/
+*.wasm
+*.bin
+*.sqlite
+*.sqlite3
+*.db
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.pdf
+*.zip
