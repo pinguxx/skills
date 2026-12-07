@@ -88,6 +88,18 @@ When running directly from a clone of this repository, use `skills/google-rust-s
 | `rust-mcp` | Rust Model Context Protocol (MCP) server and client rules covering JSON-RPC 2.0 lifecycles, `stdout`/`stderr` stdio hygiene, schema validation, and transport bounds. |
 | `rust-perf-profile` | Release-mode RSS memory measurement, `criterion` latency benchmarks, hot-path clone and lock audits, and `[profile.release]` tuning. |
 
+## Skill authoring checklist
+
+When adding or changing a skill, review it for:
+
+- Clear situations where the skill applies and practical, actionable steps.
+- Explicit prerequisites, platform limits, permissions, and side effects.
+- Verification guidance, including expected results and how to handle failures.
+- Accurate examples and existing local references; run bundled scripts against focused passing and failing cases.
+- Current claims and tool names, with authoritative sources for facts likely to change.
+
+Skills do not need identical sections or a fixed template. CI checks YAML metadata, local references, and bundled-script behavior; reviewers remain responsible for the skill's technical accuracy and usefulness.
+
 ## Workflow: creating and shipping a web project
 
 Use the skills in order from first spec to release when building a new project from scratch or shipping a major feature. Invoke a skill by name in your prompt (for example, `use spec to define...`, `use plan to scope...`, or `/javascript-review`).
