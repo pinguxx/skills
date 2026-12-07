@@ -24,10 +24,19 @@ Check the project root, active agent directories, and available CLI tools in a s
 ls -la && which rtk graphify uv pipx pip cargo brew npm python3 2>/dev/null || true
 ```
 
+In Windows PowerShell, use:
+
+```powershell
+Get-ChildItem -Force
+Get-Command rtk, graphify, uv, pipx, py, cargo, winget -ErrorAction SilentlyContinue
+```
+
 Identify:
 - Project stack (Rust, Node/TypeScript, Python, Godot, or mixed)
 - Existing ignore files or agent folders (`.antigravity/`, `.claude/`, `.cursor/`, `.codex/`, `.gemini/`)
 - Whether `rtk` and `graphify` are already on `PATH`
+
+Before installing global tools or modifying global agent configuration, explain the side effect and get the user's approval. Continue with project-local setup and fallback rules if they decline.
 
 ### 2. Create Universal Token-Saving Ignore Files
 
@@ -41,11 +50,18 @@ Always exclude:
 
 ### 3. Detect or Bootstrap RTK (Rust Token Killer)
 
-1. Check if `rtk` is already installed (`command -v rtk`).
-2. If missing on Linux/macOS workspaces:
+1. Check if `rtk` is already installed (`command -v rtk` on POSIX, `Get-Command rtk` in PowerShell). Run `rtk gain` to confirm it is Rust Token Killer; another unrelated Rust tool also uses the `rtk` name.
+2. If missing on Windows and `winget` is available, install the official package:
+
+```powershell
+winget install --id rtk-ai.rtk --exact
+```
+
+   Open a new terminal if needed so the updated `PATH` is loaded, then verify with `rtk gain`.
+3. If missing on Linux/macOS workspaces:
    - Try fast binary/package install first (`brew install rtk` or `cargo install --git https://github.com/rtk-ai/rtk` if `cargo` is present and network access is allowed).
    - If installation is blocked or unavailable in a sandboxed environment, skip installation cleanly and rely on the fallback rules in `AGENTS.md` (use targeted `rg`, `--quiet` flags, and `tail -n 60` on noisy builds).
-3. If `rtk` is available, initialize hooks for the detected agents (or global hook):
+4. If the correct `rtk` is available, initialize hooks only for agents supported by the installed RTK version. Global initialization changes user-level agent configuration; explain the changes and get approval first.
 
 ```bash
 # Run the matching agent hook(s) present in the workspace:
@@ -62,6 +78,7 @@ Note: The official PyPI package name is `graphifyy` (with two `y`s), which insta
 1. Check if `graphify` is already installed (`command -v graphify`).
 2. If missing and `uv`, `pipx`, or `pip` is available:
    - Install `graphifyy` (`uv tool install graphifyy`, `pipx install graphifyy`, or `pip install graphifyy`).
+   - In Windows PowerShell, prefer `uv tool install graphifyy` or `pipx install graphifyy`; if using Python's pip, run `py -m pip install --user graphifyy`. Ensure the installed command directory is on `PATH`, open a new terminal if needed, and confirm `Get-Command graphify` succeeds before proceeding.
 3. If `graphify` is available, build the local code-only AST map via CLI (never via LLM chat prompts, which wastes tokens) and register the agent integration and git hook:
 
 ```bash
@@ -104,6 +121,14 @@ Run a quick verification check and report a concise status summary:
 ls -la .aiignore .antigravityignore .cursorignore .claudeignore AGENTS.md 2>/dev/null
 command -v rtk && rtk --version || echo "rtk: not installed (fallback rules active)"
 command -v graphify && ls -lh graphify-out/graph.json 2>/dev/null || echo "graphify: not installed (ripgrep rules active)"
+```
+
+In Windows PowerShell, verify with:
+
+```powershell
+Get-Item .aiignore, .antigravityignore, .cursorignore, .claudeignore, AGENTS.md -ErrorAction SilentlyContinue
+if (Get-Command rtk -ErrorAction SilentlyContinue) { rtk gain } else { Write-Output "rtk: not installed (fallback rules active)" }
+if (Get-Command graphify -ErrorAction SilentlyContinue) { Get-Item graphify-out/graph.json -ErrorAction SilentlyContinue } else { Write-Output "graphify: not installed (ripgrep rules active)" }
 ```
 
 ## Gotchas
