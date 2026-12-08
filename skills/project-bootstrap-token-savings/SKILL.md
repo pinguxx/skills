@@ -51,17 +51,26 @@ Always exclude:
 ### 3. Detect or Bootstrap RTK (Rust Token Killer)
 
 1. Check if `rtk` is already installed (`command -v rtk` on POSIX, `Get-Command rtk` in PowerShell). Run `rtk gain` to confirm it is Rust Token Killer; another unrelated Rust tool also uses the `rtk` name.
-2. If missing on Windows and `winget` is available, install the official package:
+2. If missing, use an official installer for the platform:
 
 ```powershell
 winget install --id rtk-ai.rtk --exact
 ```
 
-   Open a new terminal if needed so the updated `PATH` is loaded, then verify with `rtk gain`.
-3. If missing on Linux/macOS workspaces:
-   - Try fast binary/package install first (`brew install rtk` or `cargo install --git https://github.com/rtk-ai/rtk` if `cargo` is present and network access is allowed).
-   - If installation is blocked or unavailable in a sandboxed environment, skip installation cleanly and rely on the fallback rules in `AGENTS.md` (use targeted `rg`, `--quiet` flags, and `tail -n 60` on noisy builds).
-4. If the correct `rtk` is available, initialize hooks only for agents supported by the installed RTK version. Global initialization changes user-level agent configuration; explain the changes and get approval first.
+   On macOS, prefer Homebrew:
+
+```bash
+brew install rtk
+```
+
+   On Linux, macOS, WSL, or Git Bash for Windows, use the official installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
+```
+
+   Open a new terminal if needed so the updated `PATH` is loaded, then run `rtk gain` to verify it is Rust Token Killer. Do not use bare `cargo install rtk`; another unrelated project uses that crates.io package name. If the official installer is unavailable or blocked, skip installation and use the fallback rules in `AGENTS.md` (targeted `rg`, quiet flags, and `tail -n 60` on noisy builds). See the [official RTK installation guide](https://github.com/rtk-ai/rtk/blob/develop/INSTALL.md).
+3. If the correct `rtk` is available, initialize hooks only for agents supported by the installed RTK version. Global initialization changes user-level agent configuration; explain the changes and get approval first.
 
 ```bash
 # Run the matching agent hook(s) present in the workspace:
