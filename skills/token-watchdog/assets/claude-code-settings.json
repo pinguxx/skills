@@ -1,0 +1,90 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter claude-code --config \"<WATCHDOG_CONFIG>\"",
+            "timeout": 1,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

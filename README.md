@@ -16,6 +16,7 @@ Install a single skill:
 npx skills add pinguxx/skills --skill javascript-review --global
 npx skills add pinguxx/skills --skill rust-review --global
 npx skills add pinguxx/skills --skill project-bootstrap-token-savings --global
+npx skills add pinguxx/skills --skill token-watchdog --global
 ```
 
 ## How to use
@@ -25,6 +26,7 @@ Reference any installed skill by name in your prompt or with a slash command whe
 - `use spec to define a new CLI tool before coding`
 - `use plan to scope adding room reconnection`
 - `use project-bootstrap-token-savings to set up token-saving ignore files, RTK, Graphify, and cross-agent rules`
+- `use token-watchdog to monitor context growth through your agent harness's hooks`
 - `use debug to isolate the flaky auth test`
 - `use simplify on src/parser.ts`
 - `use web-perf to audit checkout LCP`
@@ -54,6 +56,7 @@ When running directly from a clone of this repository, use `skills/google-rust-s
 | `implement-plan` | Step-by-step execution of an approved plan with tight test loops, zero scope creep, diff cleanup, and full verification gates. |
 | `debug` | Root-cause error triage with stop-the-line discipline, isolation, minimal repros, and failing-first regression tests. |
 | `project-bootstrap-token-savings` | Set up cross-agent ignore files, RTK command compression, Graphify indexing, and compact workspace rules. |
+| `token-watchdog` | Score context risk from agent hook events, with Antigravity and Claude Code adapters and bounded local state. |
 | `simplify` | Structural code simplification (nesting, control flow, naming, speculative abstractions) without changing behavior. |
 | `formal-verification` | Generates a project-local formal verification skill and bounded/state-space verifier for high-consequence invariants. |
 | `security-audit` | Threat-focused review for XSS/DOM sinks, URL sanitization, prototype pollution, injection, path traversal, SSRF, LLM output, supply chain, and secrets. |

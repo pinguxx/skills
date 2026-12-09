@@ -1,0 +1,20 @@
+{
+  "soft_context_ceiling": 0.75,
+  "thresholds": {
+    "nudge": 50,
+    "compact": 70,
+    "hard_stop": 90
+  },
+  "weights": {
+    "context_length": 0.35,
+    "files_read_burst": 0.25,
+    "repeat_reads": 0.2,
+    "idle_subagents": 0.1,
+    "turns_since_compact": 0.1
+  },
+  "max_files_per_window": 8,
+  "max_repeat_reads": 3,
+  "max_idle_subagents": 3,
+  "max_turns_without_compact": 40,
+  "usage_max_age_seconds": 60
+}

@@ -1,0 +1,23 @@
+{
+  "token-watchdog": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter antigravity --config \"<WATCHDOG_CONFIG>\" --pre-tool-fail-open",
+            "timeout": 1
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python \"<WATCHDOG_SCRIPT>\" event --adapter antigravity --config \"<WATCHDOG_CONFIG>\"",
+        "timeout": 1
+      }
+    ]
+  }
+}
